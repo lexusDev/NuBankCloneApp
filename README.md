@@ -1,31 +1,60 @@
-<h2 align="center">
-  <br/>
-  NuBankCloneApp
-</h2>
+# NuBankCloneApp
 
-<p align="center">
-  <a href="#-rocket-tecnologias">Tecnologias</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-  <a href="#-projeto">Projeto</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-  <a href="#-como-contribuir">Como contribuir</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-</p>
+[![React Native](https://img.shields.io/badge/React%20Native-Expo-000?logo=expo)](https://expo.dev)
+[![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=node.js)](https://nodejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)](https://www.typescriptlang.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-<br>
+Clone do app NuBank com desenvolvimento full-stack mobile: interface React Native (Expo) + API REST em Node.js/TypeScript.
 
-## :rocket: Tecnologias
+## Estrutura
 
-Esse projeto foi desenvolvido com as seguintes tecnologias:
+```
+NuBankCloneApp/
+├── backend/   # API REST (Node.js + TypeScript + Express + JWT)
+└── mobile/    # App React Native (Expo)
+```
 
-- [React Native](https://reactnative.dev/)
+## Arquitetura
 
-## 💻 Projeto
+```mermaid
+flowchart LR
+  M[Mobile App<br/>React Native/Expo] -- HTTP/JSON + JWT --> B[Backend API<br/>Node.js/TypeScript]
+  B --> S[(In-memory Store)]
+  B --> J[JWT Auth]
+```
 
-O **NuBankCloneApp** é um projeto de clone de interface do aplicativo NuBank.
+## Funcionalidades
 
-## 🤔 Como contribuir
+- Login e autenticação com JWT
+- Consulta de saldo e extrato
+- Transferências entre contas fictícias
+- Cartões virtuais
+- Histórico de transações
+- Notificações de movimentações
+- Armazenamento seguro de credenciais (token)
 
-- Faça um fork desse repositório;
-- Cria uma branch com a sua feature: `git checkout -b minha-feature`;
-- Faça commit das suas alterações: `git commit -m 'feat: Minha nova feature'`;
-- Faça push para a sua branch: `git push origin minha-feature`.
+## Como rodar
 
-Depois que o merge da sua pull request for feito, você pode deletar a sua branch.
+### Backend
+```bash
+cd backend
+npm install
+npm run dev   # http://localhost:3000
+```
+
+### Mobile
+```bash
+cd mobile
+npm install
+npx expo start
+```
+
+## Deploy
+
+- Backend: pode ser publicado em Render/Railway/Fly.io apontando `npm run build && npm start`.
+- Mobile: gerar build via `eas build` (Expo) e publicar nas stores.
+
+## Licença
+
+MIT

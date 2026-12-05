@@ -1,0 +1,21 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const cors_1 = __importDefault(require("cors"));
+const auth_1 = require("./routes/auth");
+const account_1 = require("./routes/account");
+const cards_1 = require("./routes/cards");
+const notifications_1 = require("./routes/notifications");
+const app = (0, express_1.default)();
+app.use((0, cors_1.default)());
+app.use(express_1.default.json());
+app.use('/auth', auth_1.authRouter);
+app.use('/account', account_1.accountRouter);
+app.use('/cards', cards_1.cardsRouter);
+app.use('/notifications', notifications_1.notificationsRouter);
+app.get('/health', (_req, res) => res.json({ ok: true }));
+const port = process.env.PORT || 3000;
+app.listen(port, () => console.log(`API running on ${port}`));
